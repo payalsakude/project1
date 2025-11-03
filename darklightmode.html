@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark/Light Mode Toggle</title>
+    <style>
+        body {
+            transition: background-color 0.3s, color 0.3s;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        body.light {
+            background-color: white;
+            color: black;
+        }
+        body.dark {
+            background-color: black;
+            color: white;
+        }
+        .toggle-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+        }
+        body.dark .toggle-btn {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body class="light">
+    <h1>Dark/Light Mode Toggle</h1>
+    <p>This is a demo of dark and light mode toggle.</p>
+    <button class="toggle-btn" id="toggleBtn">Toggle Mode</button>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const body = document.body;
+
+        // Load saved mode from localStorage
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'dark') {
+            body.classList.add('dark');
+            body.classList.remove('light');
+        } else {
+            body.classList.add('light');
+            body.classList.remove('dark');
+        }
+
+        // Toggle mode on button click
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            body.classList.toggle('light');
+
+            // Save current mode to localStorage
+            const currentMode = body.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', currentMode);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to bottom, #000000, #111111);
+        color: #ffffff;
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .game-container{
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        max-width: 600px;
+        margin: auto;
+    }
+
+    h1{
+        margin-bottom: 20px;
+        font-size: 30px;
+        color: #00ffff;
+        letter-spacing: 1px;
+        }
+    .buttons{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .buttons button{
+        font-size: 18px;
+        padding: 10px 18px;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+        background-color: #1a1a1a1a;
+        color: #00ffff;
+        transition: 0.3s;
+        font-weight: bold;
+        border: 1px solid #00ffff;
+    }
+
+    .buttons button::hover{
+        background-color: #00ffff;
+        color: #000;
+    }
+
+    .battle{
+        margin: 30px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .player, .computer{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .choice-icon{
+        font-size: 64px;
+        margin-top: 10px;
+    }
+
+    .vs{
+        font-size: 26px;
+        font-weight: bold;
+        background: #00ffff;
+        color: #000;
+        padding: 10px 20px;
+        border-radius: 10px;
+    }
+
+    .result{
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .result.win{
+        color: #00ffff;
+    }
+
+    .result.lose{
+        color:#ff4d4d;
+    }
+
+    .result.draw{
+        color: #aaaaaa;
+    }
+
+    .scoreboard{
+        margin-top: 20px;
+        font-size: 18px;
+        display: flex;
+        justify-content: center;
+        color: #00ffff;
+    }
+
+    .win-glow{
+        animation: winGlow 0.6s ease-out;
+        box-shadow: 0 0 20px 5px #00ff88;
+        border-radius: 50%;
+    }
+
+    .lose-shake{
+        animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes winGlow{
+        0%{transform: scale(1);}
+        50%{transform: scale(1.2);}
+        100%{transform: scale(1);}
+    }
+
+    @keyframes shake{
+        0%{transform: translateX(0);}
+        25%{transform: translateX(-5px);}
+        50%{transform: translateX(5px);}
+        75%{transform: translateX(-5px);}
+        100%{transform: translateX(0);}
+
+    }
+
+    @media(max-width:480px){
+        h1{
+            font-size: 22px;
+        }
+        .choice-icon{
+            font-size: 48px;
+        }
+        .vs{
+            font-size: 20px;
+            padding: 6px 12px;
+        }
+
+        .buttons button{
+            font-size: 16px;
+            padding: 8px 14px;
+        }
+
+        .result{
+            font-size: 18px;
+        }
+
+        .scoreboard{
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+
+</style>
+<body>
+    <div class="game-container">
+        <h1>Rock Paper Scissors</h1>
+
+        <div class="buttons">
+            <button onclick ="playGame('rock')"> ✊ Rock</button>
+            <button onclick ="playGame('paper')"> ✋ Paper</button>
+            <button onclick ="playGame('scissors')"> ✌️ Scissors</button>
+        </div>
+
+        <div class="battle">
+            <div class="player">
+                <h3>You</h3>
+                <div id="user-choice" class="choice-icon"></div>
+            </div>
+            <div class="vs">VS</div>
+            <div class="computer">
+                <h3>Computer</h3>
+                <div id="computer-choice" class="choice-icon"></div>
+            </div>
+        </div>
+
+        <div class="result" id="result">Make your move!</div>
+
+        <div class="scoreboard">
+            <p>You: <span id="player-score">0</span></p>
+            <p>Computer: <span id="computer-score">0</span></p>
+        </div>
+    </div>
+
+    <script>
+
+        let playerScore = 0;
+        let computerScore = 0;
+
+        function playGame(playerChoice){
+            const choices = ["rock", "paper", "scissors"];
+            const emojis = {
+                rock : "✊",
+                paper : "✋",
+                scissors : "✌️",
+            };
+
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+            const userElem = document.getElementById("user-choice");
+            const compElem = document.getElementById("computer-choice");
+            const resultElem = document.getElementById("result");
+
+            userElem.className = "choice-icon";
+            compElem.className = "choice-icon";
+            resultElem.className = "result";
+
+            userElem.textContent = emojis[playerChoice];
+            compElem.textContent = emojis[computerChoice];
+
+            let result = "";
+            let outcome = "draw";
+
+            if (playerChoice === computerChoice) {
+                result = "It is a draw!";
+                outcome = "draw";
+            } else if(
+                (playerChoice === "rock" && computerChoice === "scissors") ||
+                (playerChoice === "paper" && computerChoice === "rock") ||
+                (playerChoice === "scissors" && computerChoice === "paper")
+            ) {
+                playerScore++;
+                result = `You Win! ${playerChoice} beats ${computerChoice}`;
+                outcome = "win";
+            } else {
+                computerScore++;
+                result = `You Lose! ${computerChoice} beats ${playerChoice}`;
+                outcome = "lose";
+            }
+
+            if (outcome === "win"){
+                userElem.classList.add("win-glow");
+                compElem.classList.add("lose-shake");
+                resultElem.classList.add("win");
+            } else if (outcome === "lose"){
+                compElem.classList.add("win-glow");
+                userElem.classList.add("lose-shake");
+                resultElem.classList.add("lose");
+            } else{
+                resultElem.classList.add("draw");
+            }
+
+            resultElem.textContent = result;
+            document.getElementById("player-score").textContent = playerScore;
+            document.getElementById("computer-score").textContent = computerScore;
+        }
+    </script>
+</body>
+</html>

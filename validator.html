@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg , #89f7fe, #66a6ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container{
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        width: 350px;
+        text-align: center;
+    }
+
+    h2{
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    input{
+        display: flex;
+        width: 100%;
+        margin: 15px 0;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus{
+        border-color: #66a6ff;
+        box-shadow: 0 0 8px rgba(102,166,255,0.5);
+        outline: none;
+    }
+
+    button{
+        padding: 12px;
+        width: 100%;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover{
+        background: #45a049;
+        transform: scale(1.05);
+    }
+
+    .error{
+        color: red;
+        margin-top: 10px;
+        font-size: 14px;
+        height: 20px;
+    }
+</style>
+<body>
+    <div class="container">
+        <h2>Register</h2>
+        <form id="myForm">
+            <input type="text" id="name" placeholder="Enter Name">
+            <input type="text" id="email" placeholder="Enter Email">
+            <input type="text" id="password" placeholder="Enter Password">
+
+            <button type="submit">Submit</button>
+            <p id="error" class="error"></p>
+
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("myForm");
+        const error = document.getElementById("error");
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (name === '' || email === '' || password === ''){
+                error.textContent = 'Please fill in all fields!';
+            }else if (!validateEmail(email)){
+                error.textContent = 'Please enter a valid email';
+            }else if(password.length < 6){
+                error.textContent = 'Password must be at least 6 characters';
+            }else {
+                error.textContent = '';
+                alert('Form Submitted Successfully');
+                form.reset();
+            }
+        });
+
+        function validateEmail(email){
+            const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            return pattern.test(email);
+        }
+        
+        
+    </script>
+</body>
+</html>
